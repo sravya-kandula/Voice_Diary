@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Voice Diary</title>
+  </head>
+  <body>
+    <h2>AI Diary Sentiment Analyzer</h2>
+
+    <textarea
+      id="text"
+      placeholder="Write your thoughts..."
+      rows="5"
+      cols="40"
+    ></textarea
+    ><br /><br />
+
+    <button onclick="analyze()">Analyze</button>
+
+    <p id="result"></p>
+
+    <script>
+      async function analyze() {
+        const text = document.getElementById("text").value;
+
+        const res = await fetch("/analyze", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ text }),
+        });
+
+        const data = await res.json();
+
+        let emoji = data.sentiment === "POSITIVE" ? "😊" : "😢";
+
+        document.getElementById("result").innerHTML =
+          emoji +
+          " " +
+          data.sentiment +
+          " (" +
+          (data.confidence * 100).toFixed(2) +
+          "%)";
+      }
+    </script>
+  </body>
+</html>
